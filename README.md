@@ -1,32 +1,48 @@
-# DNS Server Lab
+# 🌐 DNS Server Lab
 
-An educational lab to learn how to configure a DNS server from scratch using BIND9.
+An educational, interactive lab to learn how to configure a DNS server from scratch using **BIND9** and **Multipass**.
+
+[![GitHub](https://img.shields.io/badge/GitHub-manzolo%2Fdns--lab-blue?logo=github)](https://github.com/manzolo/dns-lab)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 Every step of the build explains **what** it's doing and **why**, making it perfect for learning DNS concepts hands-on.
 
-## Features
+## ✨ Features
 
-- Step-by-step DNS server setup with detailed explanations
-- Theory mode to learn concepts without installing anything
-- **Interactive workshop** - hands-on learning with real commands
-- Forward and reverse DNS zones
-- Complete test suite
-- Interactive demo of DNS queries
+- 🎓 **Step-by-step setup** - BIND9 installation and configuration from scratch.
+- 📖 **Theory mode** - Learn concepts without installing anything.
+- ⌨️ **Interactive workshop** - 10 hands-on lessons with real commands.
+- 📂 **Zone management** - Learn Forward and Reverse DNS zones.
+- 🧪 **Test suite** - Verify your setup with built-in tests.
+- 🖥️ **Interactive demo** - Real-time DNS query exploration.
 
-## Prerequisites
+## 🚀 Quick Start
+
+### 1. Prerequisites
 
 - [Multipass](https://multipass.run/install) installed
 - Internet connection (for package downloads)
 - ~2GB free disk space
 - ~1GB free RAM
 
-## Quick Start
+### 2. Installation
+
+```bash
+# Clone the repository
+git clone https://github.com/manzolo/dns-lab.git
+cd dns-lab
+
+# Make the manager executable
+chmod +x manager.sh
+```
+
+### 3. Usage
 
 ```bash
 # Show theory only (no installation)
 ./manager.sh theory
 
-# Install the complete lab with explanations
+# Install the complete lab with explanations (requires Multipass)
 ./manager.sh setup
 
 # Interactive hands-on workshop (recommended!)
@@ -39,7 +55,7 @@ Every step of the build explains **what** it's doing and **why**, making it perf
 ./manager.sh demo
 ```
 
-## Commands
+## 🛠️ Commands
 
 | Command | Description |
 |---------|-------------|
@@ -55,7 +71,7 @@ Every step of the build explains **what** it's doing and **why**, making it perf
 | `dig <name>` | Execute explained DNS query |
 | `destroy` | Delete all lab VMs |
 
-## What You'll Learn
+## 💡 What You'll Learn
 
 1. **What is DNS** - The "phone book" of the internet
 2. **DNS Resolution** - How queries travel from browser to answer
@@ -65,7 +81,7 @@ Every step of the build explains **what** it's doing and **why**, making it perf
 6. **Reverse DNS** - IP to hostname lookups
 7. **Testing** - Using dig, nslookup, and host
 
-## Project Structure
+## 📂 Project Structure
 
 ```
 dns-server/
@@ -88,7 +104,7 @@ dns-server/
     └── teardown.sh
 ```
 
-## Lab Architecture
+## 🏗️ Lab Architecture
 
 ```
 ┌─────────────────────────────────────────────────────┐
@@ -105,6 +121,6 @@ dns-server/
 └─────────────────────────────────────────────────────┘
 ```
 
-## License
+## 📄 License
 
-MIT
+MIT - Developed by [manzolo](https://github.com/manzolo)
