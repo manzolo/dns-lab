@@ -21,6 +21,7 @@ Every step of the build explains **what** it's doing and **why**, making it perf
 - 📂 **Zone management** - Learn Forward and Reverse DNS zones.
 - 🧪 **Test suite** - Verify your setup with built-in tests.
 - 🖥️ **Interactive demo** - Real-time DNS query exploration.
+- 💻 **Helpful MOTD** - Custom welcome messages with useful commands in each VM.
 
 ## 🚀 Quick Start
 
@@ -126,6 +127,28 @@ dns-server/
 │  Records: www, mail, ns1, client1, client2          │
 └─────────────────────────────────────────────────────┘
 ```
+
+## 💻 Interactive Shell Access
+
+Each VM includes a custom welcome message (MOTD) with helpful commands:
+
+```bash
+# Access DNS Server - shows config files locations and useful commands
+multipass shell dns-primary
+
+# Access Client - shows dig commands and DNS testing examples
+multipass shell client1
+```
+
+**DNS Server MOTD includes:**
+- Configuration file paths (`/etc/bind/...`)
+- BIND9 management commands (`named-checkconf`, `rndc reload`, etc.)
+- Example DNS queries to test
+
+**Client MOTD includes:**
+- Pre-configured dig commands with the DNS server IP
+- Various record type queries (A, MX, NS, SOA)
+- Quick test examples
 
 ## 📄 License
 

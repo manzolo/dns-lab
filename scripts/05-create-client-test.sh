@@ -317,3 +317,65 @@ fi
 
 echo ""
 step_done "All DNS tests completed"
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# Setup MOTD (Message of the Day) on Client
+# ═══════════════════════════════════════════════════════════════════════════════
+
+if [ "$CLIENT_AVAILABLE" = true ]; then
+    step "Setting up welcome message (MOTD) on client..."
+
+    multipass exec "$CLIENT1_NAME" -- sudo bash -c "
+# Disable default MOTD components
+chmod -x /etc/update-motd.d/* 2>/dev/null || true
+
+# Create custom MOTD
+cat > /etc/update-motd.d/00-dns-lab << 'MOTDEOF'
+#!/bin/bash
+
+# Colors
+CYAN='\033[0;36m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+DIM='\033[2m'
+BOLD='\033[1m'
+NC='\033[0m'
+
+echo \"\"
+echo -e \"\${BOLD}\${CYAN}╔═══════════════════════════════════════════════════════════════════╗\${NC}\"
+echo -e \"\${BOLD}\${CYAN}║\${NC}  💻  \${BOLD}DNS Server Lab - Client Test Machine\${NC}                       \${BOLD}\${CYAN}║\${NC}\"
+echo -e \"\${BOLD}\${CYAN}╚═══════════════════════════════════════════════════════════════════╝\${NC}\"
+echo \"\"
+echo -e \"\${BOLD}\${YELLOW}🖧  DNS Server: DNS_IP_PLACEHOLDER\${NC}\"
+echo -e \"\${BOLD}\${YELLOW}🌐 Zone: PRIMARY_ZONE_PLACEHOLDER\${NC}\"
+echo \"\"
+echo -e \"\${BOLD}\${YELLOW}🔍 DNS Query Commands:\${NC}\"
+echo -e \"   \${CYAN}dig @DNS_IP_PLACEHOLDER www.PRIMARY_ZONE_PLACEHOLDER\${NC}    - Forward lookup\"
+echo -e \"   \${CYAN}dig @DNS_IP_PLACEHOLDER -x WEB_IP_PLACEHOLDER\${NC}    - Reverse lookup\"
+echo -e \"   \${CYAN}dig @DNS_IP_PLACEHOLDER PRIMARY_ZONE_PLACEHOLDER NS\${NC}     - Name servers\"
+echo -e \"   \${CYAN}dig @DNS_IP_PLACEHOLDER PRIMARY_ZONE_PLACEHOLDER MX\${NC}     - Mail servers\"
+echo -e \"   \${CYAN}dig @DNS_IP_PLACEHOLDER PRIMARY_ZONE_PLACEHOLDER SOA\${NC}    - Zone authority\"
+echo \"\"
+echo -e \"\${BOLD}\${YELLOW}📋 Useful Options:\${NC}\"
+echo -e \"   \${CYAN}dig +short ...\${NC}                  - Show only the answer\"
+echo -e \"   \${CYAN}dig +trace ...\${NC}                  - Trace the full resolution path\"
+echo -e \"   \${CYAN}dig +noall +answer ...\${NC}          - Show only answer section\"
+echo \"\"
+echo -e \"\${BOLD}\${YELLOW}🧪 Quick Tests:\${NC}\"
+echo -e \"   \${CYAN}nslookup www.PRIMARY_ZONE_PLACEHOLDER DNS_IP_PLACEHOLDER\${NC}\"
+echo -e \"   \${CYAN}host www.PRIMARY_ZONE_PLACEHOLDER DNS_IP_PLACEHOLDER\${NC}\"
+echo -e \"   \${CYAN}dig @DNS_IP_PLACEHOLDER google.com\${NC}   - Test external resolution\"
+echo \"\"
+MOTDEOF
+
+chmod +x /etc/update-motd.d/00-dns-lab
+"
+
+    # Replace placeholders with actual values
+    multipass exec "$CLIENT1_NAME" -- sudo sed -i "s/DNS_IP_PLACEHOLDER/${DNS_IP}/g" /etc/update-motd.d/00-dns-lab
+    multipass exec "$CLIENT1_NAME" -- sudo sed -i "s/PRIMARY_ZONE_PLACEHOLDER/${PRIMARY_ZONE}/g" /etc/update-motd.d/00-dns-lab
+    multipass exec "$CLIENT1_NAME" -- sudo sed -i "s/WEB_IP_PLACEHOLDER/${WEB_SERVER_IP}/g" /etc/update-motd.d/00-dns-lab
+
+    step_done "MOTD configured on client"
+fi

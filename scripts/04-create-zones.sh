@@ -51,17 +51,17 @@ step "Creating forward zone file for ${PRIMARY_ZONE}..."
 
 echo ""
 echo -e "  ${DIM}┌─────────────────────────────────────────────────────────────────────┐${NC}"
-echo -e "  ${DIM}│${NC} ${CYAN}Forward Zone File Structure:${NC}                                        ${DIM}│${NC}"
+echo -e "  ${DIM}│${NC} ${CYAN}Forward Zone File Structure:${NC}                                         ${DIM}│${NC}"
 echo -e "  ${DIM}│${NC}                                                                     ${DIM}│${NC}"
-echo -e "  ${DIM}│${NC}   ${YELLOW}\$TTL${NC}    : Default Time To Live for all records                   ${DIM}│${NC}"
-echo -e "  ${DIM}│${NC}   ${YELLOW}SOA${NC}     : Start of Authority - zone metadata                     ${DIM}│${NC}"
-echo -e "  ${DIM}│${NC}   ${YELLOW}NS${NC}      : Name Server records - who serves this zone             ${DIM}│${NC}"
-echo -e "  ${DIM}│${NC}   ${YELLOW}A${NC}       : Address records - hostname → IPv4                      ${DIM}│${NC}"
-echo -e "  ${DIM}│${NC}   ${YELLOW}CNAME${NC}   : Canonical Name - aliases                               ${DIM}│${NC}"
-echo -e "  ${DIM}│${NC}   ${YELLOW}MX${NC}      : Mail Exchange - where to send email                    ${DIM}│${NC}"
+echo -e "  ${DIM}│${NC}   ${YELLOW}\$TTL${NC}    : Default Time To Live for all records                    ${DIM}│${NC}"
+echo -e "  ${DIM}│${NC}   ${YELLOW}SOA${NC}     : Start of Authority - zone metadata                      ${DIM}│${NC}"
+echo -e "  ${DIM}│${NC}   ${YELLOW}NS${NC}      : Name Server records - who serves this zone              ${DIM}│${NC}"
+echo -e "  ${DIM}│${NC}   ${YELLOW}A${NC}       : Address records - hostname → IPv4                       ${DIM}│${NC}"
+echo -e "  ${DIM}│${NC}   ${YELLOW}CNAME${NC}   : Canonical Name - aliases                                ${DIM}│${NC}"
+echo -e "  ${DIM}│${NC}   ${YELLOW}MX${NC}      : Mail Exchange - where to send email                     ${DIM}│${NC}"
 echo -e "  ${DIM}│${NC}                                                                     ${DIM}│${NC}"
-echo -e "  ${DIM}│${NC} ${GREEN}@${NC} symbol means \"this zone\" (${PRIMARY_ZONE})                          ${DIM}│${NC}"
-echo -e "  ${DIM}│${NC} Names ending with ${GREEN}.${NC} are fully qualified (absolute)                  ${DIM}│${NC}"
+echo -e "  ${DIM}│${NC} ${GREEN}@${NC} symbol means \"this zone\" (${PRIMARY_ZONE})                           ${DIM}│${NC}"
+echo -e "  ${DIM}│${NC} Names ending with ${GREEN}.${NC} are fully qualified (absolute)                   ${DIM}│${NC}"
 echo -e "  ${DIM}└─────────────────────────────────────────────────────────────────────┘${NC}"
 echo ""
 
@@ -165,20 +165,20 @@ step "Creating reverse zone file for ${REVERSE_ZONE}..."
 
 echo ""
 echo -e "  ${DIM}┌─────────────────────────────────────────────────────────────────────┐${NC}"
-echo -e "  ${DIM}│${NC} ${CYAN}Reverse Zone Explained:${NC}                                             ${DIM}│${NC}"
+echo -e "  ${DIM}│${NC} ${CYAN}Reverse Zone Explained:${NC}                                              ${DIM}│${NC}"
 echo -e "  ${DIM}│${NC}                                                                     ${DIM}│${NC}"
-echo -e "  ${DIM}│${NC} Reverse DNS translates IP addresses back to hostnames.             ${DIM}│${NC}"
-echo -e "  ${DIM}│${NC} This is important for:                                             ${DIM}│${NC}"
-echo -e "  ${DIM}│${NC}   • Email servers (spam filtering)                                 ${DIM}│${NC}"
-echo -e "  ${DIM}│${NC}   • Security logging                                               ${DIM}│${NC}"
-echo -e "  ${DIM}│${NC}   • Network troubleshooting                                        ${DIM}│${NC}"
+echo -e "  ${DIM}│${NC} Reverse DNS translates IP addresses back to hostnames.              ${DIM}│${NC}"
+echo -e "  ${DIM}│${NC} This is important for:                                              ${DIM}│${NC}"
+echo -e "  ${DIM}│${NC}   • Email servers (spam filtering)                                  ${DIM}│${NC}"
+echo -e "  ${DIM}│${NC}   • Security logging                                                ${DIM}│${NC}"
+echo -e "  ${DIM}│${NC}   • Network troubleshooting                                         ${DIM}│${NC}"
 echo -e "  ${DIM}│${NC}                                                                     ${DIM}│${NC}"
-echo -e "  ${DIM}│${NC} For IP ${GREEN}10.4.27.30${NC}:                                                  ${DIM}│${NC}"
-echo -e "  ${DIM}│${NC}   Zone: ${YELLOW}27.4.10.in-addr.arpa${NC}                                       ${DIM}│${NC}"
-echo -e "  ${DIM}│${NC}   Record: ${YELLOW}30${NC} IN PTR www.${PRIMARY_ZONE}.                               ${DIM}│${NC}"
+echo -e "  ${DIM}│${NC} For IP ${GREEN}10.4.27.30${NC}:                                                   ${DIM}│${NC}"
+echo -e "  ${DIM}│${NC}   Zone: ${YELLOW}27.4.10.in-addr.arpa${NC}                                        ${DIM}│${NC}"
+echo -e "  ${DIM}│${NC}   Record: ${YELLOW}30${NC} IN PTR www.${PRIMARY_ZONE}.                                ${DIM}│${NC}"
 echo -e "  ${DIM}│${NC}                                                                     ${DIM}│${NC}"
-echo -e "  ${DIM}│${NC} Only the last octet (30) is used because the zone already          ${DIM}│${NC}"
-echo -e "  ${DIM}│${NC} represents the first three octets (10.4.27).                       ${DIM}│${NC}"
+echo -e "  ${DIM}│${NC} Only the last octet (30) is used because the zone already           ${DIM}│${NC}"
+echo -e "  ${DIM}│${NC} represents the first three octets (10.4.27).                        ${DIM}│${NC}"
 echo -e "  ${DIM}└─────────────────────────────────────────────────────────────────────┘${NC}"
 echo ""
 
@@ -233,11 +233,11 @@ step "Verifying zone file syntax..."
 
 echo ""
 echo -e "  ${DIM}┌─────────────────────────────────────────────────────────────────────┐${NC}"
-echo -e "  ${DIM}│${NC} ${CYAN}named-checkzone${NC} validates zone files for:                          ${DIM}│${NC}"
-echo -e "  ${DIM}│${NC}   • Syntax errors                                                   ${DIM}│${NC}"
-echo -e "  ${DIM}│${NC}   • Missing required records (SOA, NS)                              ${DIM}│${NC}"
-echo -e "  ${DIM}│${NC}   • Invalid record formats                                          ${DIM}│${NC}"
-echo -e "  ${DIM}│${NC}   • Hostname/IP inconsistencies                                     ${DIM}│${NC}"
+echo -e "  ${DIM}│${NC} ${CYAN}named-checkzone${NC} validates zone files for:                           ${DIM}│${NC}"
+echo -e "  ${DIM}│${NC}   • Syntax errors                                                    ${DIM}│${NC}"
+echo -e "  ${DIM}│${NC}   • Missing required records (SOA, NS)                               ${DIM}│${NC}"
+echo -e "  ${DIM}│${NC}   • Invalid record formats                                           ${DIM}│${NC}"
+echo -e "  ${DIM}│${NC}   • Hostname/IP inconsistencies                                      ${DIM}│${NC}"
 echo -e "  ${DIM}└─────────────────────────────────────────────────────────────────────┘${NC}"
 echo ""
 
@@ -266,13 +266,13 @@ step "Restarting BIND9 to apply changes..."
 
 echo ""
 echo -e "  ${DIM}┌─────────────────────────────────────────────────────────────────────┐${NC}"
-echo -e "  ${DIM}│${NC} ${CYAN}After changing zone files, BIND9 must be restarted:${NC}                 ${DIM}│${NC}"
+echo -e "  ${DIM}│${NC} ${CYAN}After changing zone files, BIND9 must be restarted:${NC}                  ${DIM}│${NC}"
 echo -e "  ${DIM}│${NC}                                                                     ${DIM}│${NC}"
-echo -e "  ${DIM}│${NC}   ${YELLOW}systemctl restart named${NC}  - Full restart                         ${DIM}│${NC}"
-echo -e "  ${DIM}│${NC}   ${YELLOW}rndc reload${NC}              - Reload zones without restart         ${DIM}│${NC}"
-echo -e "  ${DIM}│${NC}   ${YELLOW}rndc reload zone${NC}         - Reload specific zone                 ${DIM}│${NC}"
+echo -e "  ${DIM}│${NC}   ${YELLOW}systemctl restart named${NC}  - Full restart                          ${DIM}│${NC}"
+echo -e "  ${DIM}│${NC}   ${YELLOW}rndc reload${NC}              - Reload zones without restart          ${DIM}│${NC}"
+echo -e "  ${DIM}│${NC}   ${YELLOW}rndc reload zone${NC}         - Reload specific zone                  ${DIM}│${NC}"
 echo -e "  ${DIM}│${NC}                                                                     ${DIM}│${NC}"
-echo -e "  ${DIM}│${NC} For production, use ${GREEN}rndc reload${NC} to avoid service interruption.     ${DIM}│${NC}"
+echo -e "  ${DIM}│${NC} For production, use ${GREEN}rndc reload${NC} to avoid service interruption.      ${DIM}│${NC}"
 echo -e "  ${DIM}└─────────────────────────────────────────────────────────────────────┘${NC}"
 echo ""
 
@@ -316,3 +316,62 @@ else
 fi
 
 step_done "Zone files created and verified"
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# Setup MOTD (Message of the Day)
+# ═══════════════════════════════════════════════════════════════════════════════
+
+step "Setting up welcome message (MOTD)..."
+
+multipass exec "$DNS_SERVER_NAME" -- sudo bash -c "
+# Disable default MOTD components
+chmod -x /etc/update-motd.d/* 2>/dev/null || true
+
+# Create custom MOTD
+cat > /etc/update-motd.d/00-dns-lab << 'MOTDEOF'
+#!/bin/bash
+
+# Colors
+CYAN='\033[0;36m'
+GREEN='\033[0;32m'
+YELLOW='\033[1;33m'
+BLUE='\033[0;34m'
+DIM='\033[2m'
+BOLD='\033[1m'
+NC='\033[0m'
+
+echo \"\"
+echo -e \"\${BOLD}\${CYAN}╔═══════════════════════════════════════════════════════════════════╗\${NC}\"
+echo -e \"\${BOLD}\${CYAN}║\${NC}  🖧  \${BOLD}DNS Server Lab - Primary DNS Server\${NC}                        \${BOLD}\${CYAN}║\${NC}\"
+echo -e \"\${BOLD}\${CYAN}╚═══════════════════════════════════════════════════════════════════╝\${NC}\"
+echo \"\"
+echo -e \"\${BOLD}\${YELLOW}📁 Configuration Files:\${NC}\"
+echo -e \"   \${GREEN}/etc/bind/named.conf\${NC}          - Main configuration\"
+echo -e \"   \${GREEN}/etc/bind/named.conf.options\${NC}  - Server options (forwarders, recursion)\"
+echo -e \"   \${GREEN}/etc/bind/named.conf.local\${NC}    - Zone definitions\"
+echo -e \"   \${GREEN}/etc/bind/zones/\${NC}              - Zone files directory\"
+echo \"\"
+echo -e \"\${BOLD}\${YELLOW}🔧 Useful Commands:\${NC}\"
+echo -e \"   \${CYAN}sudo named-checkconf\${NC}           - Validate configuration syntax\"
+echo -e \"   \${CYAN}sudo named-checkzone\${NC} zone file - Validate zone file\"
+echo -e \"   \${CYAN}sudo rndc reload\${NC}               - Reload zones without restart\"
+echo -e \"   \${CYAN}sudo systemctl status named\${NC}    - Check BIND9 status\"
+echo -e \"   \${CYAN}sudo journalctl -u named -f\${NC}    - View BIND9 logs\"
+echo \"\"
+echo -e \"\${BOLD}\${YELLOW}🔍 Test DNS (Zone: PRIMARY_ZONE_PLACEHOLDER):\${NC}\"
+echo -e \"   \${CYAN}dig @localhost www.PRIMARY_ZONE_PLACEHOLDER\${NC}      - Forward lookup\"
+echo -e \"   \${CYAN}dig @localhost -x WEB_IP_PLACEHOLDER\${NC}      - Reverse lookup\"
+echo -e \"   \${CYAN}dig @localhost PRIMARY_ZONE_PLACEHOLDER NS\${NC}       - Query NS records\"
+echo -e \"   \${CYAN}dig @localhost PRIMARY_ZONE_PLACEHOLDER MX\${NC}       - Query MX records\"
+echo -e \"   \${CYAN}dig @localhost PRIMARY_ZONE_PLACEHOLDER SOA\${NC}      - Query SOA record\"
+echo \"\"
+MOTDEOF
+
+chmod +x /etc/update-motd.d/00-dns-lab
+"
+
+# Replace placeholders with actual values
+multipass exec "$DNS_SERVER_NAME" -- sudo sed -i "s/PRIMARY_ZONE_PLACEHOLDER/${PRIMARY_ZONE}/g" /etc/update-motd.d/00-dns-lab
+multipass exec "$DNS_SERVER_NAME" -- sudo sed -i "s/WEB_IP_PLACEHOLDER/${WEB_SERVER_IP}/g" /etc/update-motd.d/00-dns-lab
+
+step_done "MOTD configured"
