@@ -6,6 +6,12 @@ An educational, interactive lab to learn how to configure a DNS server from scra
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 Every step of the build explains **what** it's doing and **why**, making it perfect for learning DNS concepts hands-on.
+* theory
+<img width="912" height="896" alt="immagine" src="https://github.com/user-attachments/assets/37da4cf6-6032-41e2-9243-b415f0563728" />
+
+* setup
+<img width="912" height="896" alt="immagine" src="https://github.com/user-attachments/assets/8f198c3a-7174-4e65-aac4-f02192542c46" />
+
 
 ## ✨ Features
 
